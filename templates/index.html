@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>QR Code Generator</h1>
+
+        <form id="qrForm">
+            <input
+                type="text"
+                id="url"
+                placeholder="Enter URL"
+                required
+            >
+            <button type="submit">Generate QR</button>
+        </form>
+
+        <img id="qrImage" alt="QR Code">
+    </div>
+
+    <script>
+        document.getElementById("qrForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append(
+                "url",
+                document.getElementById("url").value
+            );
+
+            const response = await fetch("/generate", {
+                method: "POST",
+                body: formData
+            });
+
+            const blob = await response.blob();
+            document.getElementById("qrImage").src = URL.createObjectURL(blob);
+        });
+    </script>
+
+</body>
+</html>
